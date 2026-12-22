@@ -235,10 +235,10 @@ footer strong{color:var(--yellow);letter-spacing:1px}
     <div class="section-head"><div class="eyebrow">MOMENTOS ESPECIAIS</div><h2>Galeria Ostra Mix</h2><p>Fotos da rádio, dos bastidores, do proprietário e da nossa comunidade.</p></div>
     <div class="gallery">
       <div class="gallery-item"><img src="https://i.imgur.com/1d8z7qo.jpeg" alt="Foto 1 da galeria" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.remove('loaded')"><span class="gallery-empty"><b>＋</b><strong>Link aqui</strong></span></div>
-      <div class="gallery-item"><img src="https://i.imgur.com/diNw29L.png" alt="Foto 2 da galeria" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.remove('loaded')"><span class="gallery-empty"><b>＋</b><strong>Link aqui</strong></span></div>
-      <div class="gallery-item"><img src="https://i.imgur.com/hJQvJj4.png" alt="Foto 3 da galeria" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.remove('loaded')"><span class="gallery-empty"><b>＋</b><strong>Link aqui</strong></span></div>
-      <div class="gallery-item"><img src="https://i.imgur.com/w6v6foT.png" alt="Foto 4 da galeria" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.remove('loaded')"><span class="gallery-empty"><b>＋</b><strong>Link aqui</strong></span></div>
-      <div class="gallery-item"><img src="https://i.imgur.com/MUGuZup.png" alt="Foto 5 da galeria" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.remove('loaded')"><span class="gallery-empty"><b>＋</b><strong>Link aqui</strong></span></div>
+      <div class="gallery-item"><img src="Link aqui" alt="Foto 2 da galeria" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.remove('loaded')"><span class="gallery-empty"><b>＋</b><strong>Link aqui</strong></span></div>
+      <div class="gallery-item"><img src="Link aqui" alt="Foto 3 da galeria" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.remove('loaded')"><span class="gallery-empty"><b>＋</b><strong>Link aqui</strong></span></div>
+      <div class="gallery-item"><img src="Link aqui" alt="Foto 4 da galeria" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.remove('loaded')"><span class="gallery-empty"><b>＋</b><strong>Link aqui</strong></span></div>
+      <div class="gallery-item"><img src="Link aqui" alt="Foto 5 da galeria" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.remove('loaded')"><span class="gallery-empty"><b>＋</b><strong>Link aqui</strong></span></div>
       <div class="gallery-item"><img src="Link aqui" alt="Foto 6 da galeria" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.remove('loaded')"><span class="gallery-empty"><b>＋</b><strong>Link aqui</strong></span></div>
     </div>
   </section>
@@ -312,5 +312,34 @@ async function updateStatus(){
 updateStatus();
 setInterval(updateStatus,60000);
 </script>
+
+<!-- Zoom das fotos -->
+<style>
+.photo-placeholder img,.gallery-item.loaded img{cursor:zoom-in}
+#photo-zoom{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+#photo-zoom.open{display:flex}
+#photo-zoom img{max-width:95%;max-height:88vh;object-fit:contain;border-radius:10px}
+#photo-zoom button{position:absolute;top:16px;right:20px;background:#222;color:white;border:1px solid #fff;border-radius:50%;width:42px;height:42px;font-size:28px;cursor:pointer}
+</style>
+<div id="photo-zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true"><button type="button" aria-label="Fechar foto">×</button><img alt="Foto ampliada"></div>
+<script>
+(function(){
+ const modal=document.getElementById('photo-zoom');
+ const image=modal.querySelector('img');
+ const close=modal.querySelector('button');
+ let previous=null;
+ function hide(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');image.removeAttribute('src');if(previous)previous.focus();}
+ document.querySelectorAll('.photo-placeholder img,.gallery-item img').forEach(photo=>{
+ photo.tabIndex=0;photo.setAttribute('role','button');photo.setAttribute('aria-label','Ampliar '+photo.alt);
+ function show(){if(!photo.complete||!photo.naturalWidth)return;previous=photo;image.src=photo.currentSrc||photo.src;image.alt=photo.alt;modal.classList.add('open');modal.setAttribute('aria-hidden','false');close.focus();}
+ photo.addEventListener('click',show);
+ photo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}});
+ });
+ close.addEventListener('click',hide);
+ modal.addEventListener('click',e=>{if(e.target===modal)hide();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))hide();});
+})();
+</script>
+
 </body>
 </html>
