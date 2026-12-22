@@ -287,7 +287,7 @@ async function updateStatus(){
   const text=document.getElementById('status-text');
   const profile=document.getElementById('profile-status');
   try{
-    const response=await fetch('https://illuxat.com/api/online/djigordedonervoso',{cache:'no-store'});
+    const response=await fetch('https://illuxat.com/api/online/DJiGUiNHODOML',{cache:'no-store'});
     if(!response.ok) throw new Error('Falha ao consultar status');
     const json=await response.json();
     const isOnline=json.data?.status?.toLowerCase()==='online';
